@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haonan Xu — Fudan University</title>
+<title>Haonan Xu — Tongyi Lab, Alibaba Group</title>
 <style>
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
@@ -14,6 +14,7 @@
     --accent:#5c6bc0;--accent-hover:#3949ab;
     --link:#e91e63;--link-hover:#c2185b;
     --divider:#eee;--tag-bg:#f3e5f5;--tag-text:#7b1fa2;
+    --timeline-line:#ddd;--timeline-dot:#5c6bc0;
   }
 
   @media(prefers-color-scheme:dark){
@@ -24,6 +25,7 @@
       --accent:#7986cb;--accent-hover:#9fa8da;
       --link:#f48fb1;--link-hover:#f8bbd0;
       --divider:#2e3a5a;--tag-bg:#311b4e;--tag-text:#ce93d8;
+      --timeline-line:#3a4a6a;--timeline-dot:#7986cb;
     }
   }
 
@@ -38,7 +40,7 @@
   .card{
     background:var(--card-bg);border-radius:20px;
     box-shadow:0 8px 40px var(--card-shadow);
-    max-width:480px;width:100%;padding:48px 40px;
+    max-width:540px;width:100%;padding:48px 40px;
     text-align:center;position:relative;overflow:hidden;
     transition:transform .3s,box-shadow .3s,background .3s;
   }
@@ -81,7 +83,30 @@
     background:var(--tag-bg);color:var(--tag-text);
   }
 
-  .bio{color:var(--text-sub);font-size:.9rem;line-height:1.7;margin-bottom:28px}
+  .bio{color:var(--text-sub);font-size:.9rem;line-height:1.7;margin-bottom:4px}
+
+  .section-title{
+    font-size:.85rem;font-weight:600;text-transform:uppercase;
+    letter-spacing:1.5px;color:var(--accent);margin-bottom:20px;
+    text-align:left;
+  }
+
+  .timeline{text-align:left;position:relative;padding-left:24px}
+  .timeline::before{
+    content:'';position:absolute;left:5px;top:6px;bottom:6px;
+    width:2px;background:var(--timeline-line);border-radius:1px;
+  }
+  .timeline-item{position:relative;margin-bottom:20px}
+  .timeline-item:last-child{margin-bottom:0}
+  .timeline-item::before{
+    content:'';position:absolute;left:-24px;top:6px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--timeline-dot);border:2px solid var(--card-bg);
+    box-shadow:0 0 0 2px var(--timeline-dot);
+  }
+  .timeline-role{font-size:.95rem;font-weight:600;margin-bottom:2px}
+  .timeline-org{font-size:.85rem;color:var(--text-sub)}
+  .timeline-period{font-size:.78rem;color:var(--accent);margin-top:2px;font-weight:500}
 
   .social-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
   .social-links a{
@@ -112,7 +137,7 @@
 <div class="card">
   <div class="avatar">H</div>
   <h1>Haonan Xu</h1>
-  <p class="affiliation">Fudan University</p>
+  <p class="affiliation">Tongyi Lab, Alibaba Group</p>
   <p class="email-text">haonanxu0719@gmail.com</p>
 
   <a class="email-link" href="mailto:haonanxu0719@gmail.com">
@@ -132,25 +157,57 @@
   </div>
 
   <p class="bio">
-    Researcher at Fudan University. My research interests include deep research, long context modeling, and large language models.
+    Researcher focused on large language models, deep research and long context modeling.
   </p>
 
+  <div class="divider"></div>
+
+  <p class="section-title">Experience</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="timeline-role">Researcher</p>
+      <p class="timeline-org">Tongyi Lab, Alibaba Group</p>
+      <p class="timeline-period">2026 &ndash; Present</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-role">Researcher</p>
+      <p class="timeline-org">Huawei Noah's Ark Lab, Huawei Technologies Ltd.</p>
+      <p class="timeline-period">2022 &ndash; 2025</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="section-title">Education</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="timeline-role">M.S. Student</p>
+      <p class="timeline-org">Fudan University</p>
+      <p class="timeline-period">2019 &ndash; 2022</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
   <div class="social-links">
-    <!-- Google Scholar -->
     <a href="https://scholar.google.com/citations?hl=en&user=oo08e0cAAAAJ" title="Google Scholar" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="currentColor">
         <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
       </svg>
     </a>
 
-    <!-- GitHub -->
+    <a href="https://openreview.net/profile?id=%7EHaonanXu2" title="OpenReview" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+      </svg>
+    </a>
+
     <a href="https://github.com/xuhn1997" title="GitHub" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42a3.18 3.18 0 00-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 011.84 1.24 2.56 2.56 0 003.5 1 2.56 2.56 0 01.76-1.6c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 011.24-3.22 4.3 4.3 0 01.12-3.18s1-.32 3.3 1.23a11.4 11.4 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23a4.3 4.3 0 01.12 3.18 4.64 4.64 0 011.23 3.22c0 4.61-2.81 5.63-5.48 5.92a2.86 2.86 0 01.82 2.22v3.29c0 .31.22.7.83.57A12 12 0 0012 .3"/>
       </svg>
     </a>
 
-    <!-- Email -->
     <a href="mailto:haonanxu0719@gmail.com" title="Email" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2"/>
