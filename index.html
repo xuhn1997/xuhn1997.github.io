@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haonan Xu — Fudan University</title>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+  :root{
+    --bg-start:#e8eaf6;--bg-end:#fce4ec;
+    --card-bg:#fff;--card-shadow:rgba(0,0,0,.08);
+    --text:#1a1a2e;--text-sub:#555;
+    --accent:#5c6bc0;--accent-hover:#3949ab;
+    --link:#e91e63;--link-hover:#c2185b;
+    --divider:#eee;--tag-bg:#f3e5f5;--tag-text:#7b1fa2;
+  }
+
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg-start:#1a1a2e;--bg-end:#16213e;
+      --card-bg:#1e2746;--card-shadow:rgba(0,0,0,.4);
+      --text:#e0e0e0;--text-sub:#aaa;
+      --accent:#7986cb;--accent-hover:#9fa8da;
+      --link:#f48fb1;--link-hover:#f8bbd0;
+      --divider:#2e3a5a;--tag-bg:#311b4e;--tag-text:#ce93d8;
+    }
+  }
+
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--bg-start),var(--bg-end));
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);padding:24px;
+    transition:background .3s;
+  }
+
+  .card{
+    background:var(--card-bg);border-radius:20px;
+    box-shadow:0 8px 40px var(--card-shadow);
+    max-width:480px;width:100%;padding:48px 40px;
+    text-align:center;position:relative;overflow:hidden;
+    transition:transform .3s,box-shadow .3s,background .3s;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 56px var(--card-shadow);
+  }
+
+  .avatar{
+    width:96px;height:96px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--link));
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 24px;font-size:40px;font-weight:700;color:#fff;
+    letter-spacing:1px;user-select:none;
+    box-shadow:0 4px 20px rgba(92,107,192,.35);
+  }
+
+  h1{font-size:1.75rem;font-weight:700;margin-bottom:6px}
+  .affiliation{color:var(--text-sub);font-size:1rem;margin-bottom:6px}
+  .email-text{color:var(--text-sub);font-size:.9rem;margin-bottom:20px}
+
+  .email-link{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--link);text-decoration:none;font-size:1rem;
+    padding:8px 20px;border-radius:40px;
+    border:1.5px solid var(--link);
+    transition:all .25s;
+  }
+  .email-link:hover{
+    background:var(--link);color:#fff;
+    box-shadow:0 4px 16px rgba(233,30,99,.3);
+  }
+  .email-link svg{width:18px;height:18px;flex-shrink:0}
+
+  .divider{height:1px;background:var(--divider);margin:28px 0}
+
+  .tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .tag{
+    padding:4px 14px;border-radius:20px;font-size:.8rem;
+    background:var(--tag-bg);color:var(--tag-text);
+  }
+
+  .bio{color:var(--text-sub);font-size:.9rem;line-height:1.7;margin-bottom:28px}
+
+  .social-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .social-links a{
+    width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--divider);color:var(--text-sub);
+    text-decoration:none;transition:all .25s;
+  }
+  .social-links a:hover{
+    background:var(--accent);color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 4px 12px rgba(92,107,192,.3);
+  }
+  .social-links a svg{width:22px;height:22px}
+
+  .footer{
+    margin-top:32px;font-size:.75rem;color:var(--text-sub);opacity:.6;
+  }
+
+  @media(max-width:480px){
+    .card{padding:36px 24px;border-radius:16px}
+    h1{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="avatar">H</div>
+  <h1>Haonan Xu</h1>
+  <p class="affiliation">Fudan University</p>
+  <p class="email-text">haonanxu0719@gmail.com</p>
+
+  <a class="email-link" href="mailto:haonanxu0719@gmail.com">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="M22 4L12 13 2 4"/>
+    </svg>
+    Contact Me
+  </a>
+
+  <div class="divider"></div>
+
+  <div class="tags">
+    <span class="tag">Deep Research</span>
+    <span class="tag">Long Context</span>
+    <span class="tag">LLM</span>
+  </div>
+
+  <p class="bio">
+    Researcher at Fudan University. My research interests include deep research, long context modeling, and large language models.
+  </p>
+
+  <div class="social-links">
+    <!-- Google Scholar -->
+    <a href="https://scholar.google.com/citations?hl=en&user=oo08e0cAAAAJ" title="Google Scholar" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+      </svg>
+    </a>
+
+    <!-- GitHub -->
+    <a href="https://github.com/xuhn1997" title="GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42a3.18 3.18 0 00-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 011.84 1.24 2.56 2.56 0 003.5 1 2.56 2.56 0 01.76-1.6c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 011.24-3.22 4.3 4.3 0 01.12-3.18s1-.32 3.3 1.23a11.4 11.4 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23a4.3 4.3 0 01.12 3.18 4.64 4.64 0 011.23 3.22c0 4.61-2.81 5.63-5.48 5.92a2.86 2.86 0 01.82 2.22v3.29c0 .31.22.7.83.57A12 12 0 0012 .3"/>
+      </svg>
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:haonanxu0719@gmail.com" title="Email" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M22 4L12 13 2 4"/>
+      </svg>
+    </a>
+  </div>
+
+  <p class="footer">&copy; 2026 Haonan Xu. All rights reserved.</p>
+</div>
+
+</body>
+</html>
