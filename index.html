@@ -103,9 +103,15 @@
     .timeline li:not(:last-child)::after { content: ''; position: absolute; background: var(--line); width: 1px; left: 6px; top: 16px; bottom: -33px; }
     .timeline li::before { content: ''; position: absolute; width: 9px; height: 9px; background: var(--paper); border: 1.6px solid var(--accent); border-radius: 50%; left: 2px; top: 8px; box-sizing: border-box; }
     .timeline .current::before { background: var(--accent); box-shadow: 0 0 0 4px var(--soft); }
-    .title-line { justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+    .title-line { align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
     h3 { font: 600 17px/1.48 var(--sans); letter-spacing: -.022em; }
-    .period { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 500; letter-spacing: .01em; color: var(--muted); white-space: nowrap; }
+    .period {
+      display: inline-grid; grid-template-columns: 4.12ch 1.35em 3.88em;
+      align-items: baseline; text-align: left; font-variant-numeric: tabular-nums;
+      font-size: 13px; font-weight: 500; letter-spacing: .01em; color: var(--muted); white-space: nowrap;
+    }
+    .period > .dash { text-align: center; }
+    html[lang="zh-CN"] .period { grid-template-columns: 4.12ch 1.35em 4.12ch; }
     .current .period { color: var(--accent); }
     .school { font: 400 15px/1.55 var(--sans); color: var(--copy); margin-top: 4px; }
     .foot { border-top: 1px solid var(--line); padding: 22px 0 27px; gap: 24px; justify-content: space-between; font-size: 13px; color: var(--muted); }
@@ -246,14 +252,14 @@
           <li class="current">
             <div class="title-line">
               <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
-              <span class="period">2026 – <span class="en">Present</span><span class="zh" lang="zh-CN">至今</span></span>
+              <span class="period"><time datetime="2026">2026</time> <span class="dash">–</span> <span><span class="en">Present</span><span class="zh" lang="zh-CN">至今</span></span></span>
             </div>
             <p class="school"><span class="en">Qwen Team, Tongyi Lab, Alibaba Group</span><span class="zh" lang="zh-CN">阿里巴巴通义实验室 · Qwen Team</span></p>
           </li>
           <li>
             <div class="title-line">
               <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
-              <span class="period">2022 – 2025</span>
+              <span class="period"><time datetime="2022">2022</time> <span class="dash">–</span> <time datetime="2025">2025</time></span>
             </div>
             <p class="school"><span class="en">Huawei Noah's Ark Lab, Huawei Technologies Ltd.</span><span class="zh" lang="zh-CN">华为技术有限公司 · 诺亚方舟实验室</span></p>
           </li>
@@ -265,14 +271,14 @@
           <li>
             <div class="title-line">
               <h3><span class="en">M.S. Student</span><span class="zh" lang="zh-CN">硕士研究生</span></h3>
-              <span class="period">2019 – 2022</span>
+              <span class="period"><time datetime="2019">2019</time> <span class="dash">–</span> <time datetime="2022">2022</time></span>
             </div>
             <p class="school"><span class="en">Fudan University</span><span class="zh" lang="zh-CN">复旦大学</span></p>
           </li>
           <li>
             <div class="title-line">
-              <h3><span class="en">Undergraduate Student</span><span class="zh" lang="zh-CN">本科生</span></h3>
-              <span class="period">2015 – 2019</span>
+              <h3><span class="en">B.S. Student</span><span class="zh" lang="zh-CN">本科生</span></h3>
+              <span class="period"><time datetime="2015">2015</time> <span class="dash">–</span> <time datetime="2019">2019</time></span>
             </div>
             <p class="school"><span class="en">Jilin University</span><span class="zh" lang="zh-CN">吉林大学</span></p>
           </li>
