@@ -62,7 +62,7 @@
     svg { display: block; flex: none; }
     svg.icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .wrap { width: min(1120px, 87.5%); margin-inline: auto; }
-    .bar, .nav, .tools, .profiles, .title-line, .foot, .email, .section-head, .copy-row { display: flex; align-items: center; }
+    .bar, .nav, .tools, .profiles, .foot, .email, .section-head, .copy-row { display: flex; align-items: center; }
     .bar { min-height: 86px; border-bottom: 1px solid var(--line); gap: clamp(24px, 3vw, 46px); }
     .brand { display: inline-flex; align-items: center; margin-right: auto; height: 44px; width: 55px; }
     .brand svg { width: 53px; height: auto; }
@@ -103,18 +103,18 @@
     .timeline li:not(:last-child)::after { content: ''; position: absolute; background: var(--line); width: 1px; left: 11.5px; top: 16px; bottom: -33px; }
     .timeline li::before { content: ''; position: absolute; width: 9px; height: 9px; background: var(--paper); border: 1.6px solid var(--accent); border-radius: 50%; left: 7.5px; top: 8px; box-sizing: border-box; }
     .timeline .current::before { background: var(--accent); box-shadow: 0 0 0 4px var(--soft); }
-    .title-line { align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
     h3 { font: 600 17px/1.48 var(--sans); letter-spacing: -.022em; }
-    .period {
-      display: inline-grid; inline-size: max-content; grid-template-columns: 1fr 1.4em 1fr;
-      align-items: baseline; text-align: left; font-variant-numeric: tabular-nums;
-      font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--muted); white-space: nowrap;
+    .school { margin-top: 3px; font: 400 15px/1.5 var(--sans); color: var(--copy); text-wrap: pretty; }
+    .period { margin-top: 5px; font: 500 13px/1.45 var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); }
+    @media screen and (min-width: 801px) {
+      @supports (grid-template-rows: subgrid) {
+        .background { grid-template-rows: auto repeat(6,auto); row-gap: 0; }
+        .background > section, .timeline, .timeline li { display: grid; grid-template-rows: subgrid; }
+        .background > section { grid-row: 1 / -1; }
+        .timeline { grid-row: 2 / -1; }
+        .timeline li { grid-row: span 3; }
+      }
     }
-    .period > .dash { text-align: center; }
-    .ongoing > span { display: flex; justify-content: space-between; }
-    .ongoing .en { font-size: .93em; font-weight: 550; }
-    .current .period { color: var(--accent); }
-    .school { font: 400 15px/1.55 var(--sans); color: var(--copy); margin-top: 4px; text-wrap: pretty; }
     .foot { border-top: 1px solid var(--line); padding: 22px 0 27px; gap: 24px; justify-content: space-between; font-size: 13px; color: var(--muted); }
     .copy-row { gap: 6px; }
     .copy-row .icon, .top .icon { width: 16px; height: 16px; }
@@ -129,13 +129,12 @@
       .hero { grid-template-columns: 1.29fr 1fr; gap: 2%; }
       .profiles { gap: 15px; font-size: 13px; }
       .email { padding: 10px 14px; }
-      .background { gap: 5%; }
+      .background { column-gap: 5%; }
     }
     @media(max-width:900px) {
       .profiles { gap: 10px 16px; }
-      .background { gap: 4%; }
+      .background { column-gap: 4%; }
       .school { font-size: 14px; }
-      .title-line { column-gap: 6px; }
       h3 { font-size: 16px; }
     }
     @media(min-width:801px) and (max-width:920px) {
@@ -193,7 +192,6 @@
       .nav { gap: 10px; font-size: 12px; }
       .bar { gap: 6px; }
       .short { display: none; }
-      .period { font-size: 11.5px; }
       h3 { font-size: 15px; }
     }
     @media(prefers-reduced-motion:reduce) {
@@ -249,18 +247,14 @@
         <div class="section-head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="14.5" rx="2.5"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M2 12q10 4 20 0M12 12.5v3"/></svg><h2 id="work-title"><span class="en">Experience</span><span class="zh" lang="zh-CN">工作经历</span></h2></div>
         <ol class="timeline">
           <li class="current">
-            <div class="title-line">
-              <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
-              <span class="period"><time datetime="2026">2026</time> <span class="dash">–</span> <span class="ongoing"><span class="en" role="time" aria-label="Now"><span>N</span><span>O</span><span>W</span></span><span class="zh" lang="zh-CN" role="time" aria-label="至今"><span>至</span><span>今</span></span></span></span>
-            </div>
+            <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
             <p class="school"><span class="en">Qwen Team, Tongyi Lab, Alibaba Group</span><span class="zh" lang="zh-CN">阿里巴巴通义实验室 · Qwen Team</span></p>
+            <p class="period"><time datetime="2026">2026</time> – <span class="en">Present</span><span class="zh" lang="zh-CN">至今</span></p>
           </li>
           <li>
-            <div class="title-line">
-              <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
-              <span class="period"><time datetime="2022">2022</time> <span class="dash">–</span> <time datetime="2025">2025</time></span>
-            </div>
+            <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
             <p class="school"><span class="en">Huawei Noah's Ark Lab, Huawei Technologies Ltd.</span><span class="zh" lang="zh-CN">华为技术有限公司 · 诺亚方舟实验室</span></p>
+            <p class="period"><time datetime="2022">2022</time> – <time datetime="2025">2025</time></p>
           </li>
         </ol>
       </section>
@@ -268,18 +262,14 @@
         <div class="section-head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6q7 5 14 0v-6m3-1v7"/></svg><h2 id="education-title"><span class="en">Education</span><span class="zh" lang="zh-CN">教育经历</span></h2></div>
         <ol class="timeline">
           <li>
-            <div class="title-line">
-              <h3><span class="en">M.S. Student</span><span class="zh" lang="zh-CN">硕士研究生</span></h3>
-              <span class="period"><time datetime="2019">2019</time> <span class="dash">–</span> <time datetime="2022">2022</time></span>
-            </div>
+            <h3><span class="en">M.S. Student</span><span class="zh" lang="zh-CN">硕士研究生</span></h3>
             <p class="school"><span class="en">Fudan University</span><span class="zh" lang="zh-CN">复旦大学</span></p>
+            <p class="period"><time datetime="2019">2019</time> – <time datetime="2022">2022</time></p>
           </li>
           <li>
-            <div class="title-line">
-              <h3><span class="en">B.S. Student</span><span class="zh" lang="zh-CN">本科生</span></h3>
-              <span class="period"><time datetime="2015">2015</time> <span class="dash">–</span> <time datetime="2019">2019</time></span>
-            </div>
+            <h3><span class="en">B.S. Student</span><span class="zh" lang="zh-CN">本科生</span></h3>
             <p class="school"><span class="en">Jilin University</span><span class="zh" lang="zh-CN">吉林大学</span></p>
+            <p class="period"><time datetime="2015">2015</time> – <time datetime="2019">2019</time></p>
           </li>
         </ol>
       </section>
