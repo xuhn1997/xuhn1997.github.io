@@ -1,227 +1,389 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haonan Xu — Qwen Team, Tongyi Lab, Alibaba Group</title>
-<style>
-  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-
-  :root{
-    --bg-start:#e8eaf6;--bg-end:#fce4ec;
-    --card-bg:#fff;--card-shadow:rgba(0,0,0,.08);
-    --text:#1a1a2e;--text-sub:#555;
-    --accent:#5c6bc0;--accent-hover:#3949ab;
-    --link:#e91e63;--link-hover:#c2185b;
-    --divider:#eee;--tag-bg:#f3e5f5;--tag-text:#7b1fa2;
-    --timeline-line:#ddd;--timeline-dot:#5c6bc0;
-  }
-
-  @media(prefers-color-scheme:dark){
-    :root{
-      --bg-start:#1a1a2e;--bg-end:#16213e;
-      --card-bg:#1e2746;--card-shadow:rgba(0,0,0,.4);
-      --text:#e0e0e0;--text-sub:#aaa;
-      --accent:#7986cb;--accent-hover:#9fa8da;
-      --link:#f48fb1;--link-hover:#f8bbd0;
-      --divider:#2e3a5a;--tag-bg:#311b4e;--tag-text:#ce93d8;
-      --timeline-line:#3a4a6a;--timeline-dot:#7986cb;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haonan Xu — Qwen Team, Tongyi Lab, Alibaba Group</title>
+  <meta name="description" content="Haonan Xu is a researcher on the Qwen Team at Tongyi Lab, Alibaba Group, working on deep research and long-context modeling for large language models.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://xuhn1997.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%233753de'/%3E%3Cpath d='M12 10v20m0-10h16m0-10v20' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <script>
+    const page = document.documentElement;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    function saved(key) {
+      try { return localStorage.getItem('hx-' + key); } catch { return null; }
     }
-  }
-
-  body{
-    min-height:100vh;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,var(--bg-start),var(--bg-end));
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    color:var(--text);padding:24px;
-    transition:background .3s;
-  }
-
-  .card{
-    background:var(--card-bg);border-radius:20px;
-    box-shadow:0 8px 40px var(--card-shadow);
-    max-width:540px;width:100%;padding:48px 40px;
-    text-align:center;position:relative;overflow:hidden;
-    transition:transform .3s,box-shadow .3s,background .3s;
-  }
-  .card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 16px 56px var(--card-shadow);
-  }
-
-  .avatar{
-    width:96px;height:96px;border-radius:50%;
-    background:linear-gradient(135deg,var(--accent),var(--link));
-    display:flex;align-items:center;justify-content:center;
-    margin:0 auto 24px;font-size:40px;font-weight:700;color:#fff;
-    letter-spacing:1px;user-select:none;
-    box-shadow:0 4px 20px rgba(92,107,192,.35);
-  }
-
-  h1{font-size:1.75rem;font-weight:700;margin-bottom:6px}
-  .affiliation{color:var(--text-sub);font-size:1rem;margin-bottom:6px}
-  .email-text{color:var(--text-sub);font-size:.9rem;margin-bottom:20px}
-
-  .email-link{
-    display:inline-flex;align-items:center;gap:8px;
-    color:var(--link);text-decoration:none;font-size:1rem;
-    padding:8px 20px;border-radius:40px;
-    border:1.5px solid var(--link);
-    transition:all .25s;
-  }
-  .email-link:hover{
-    background:var(--link);color:#fff;
-    box-shadow:0 4px 16px rgba(233,30,99,.3);
-  }
-  .email-link svg{width:18px;height:18px;flex-shrink:0}
-
-  .divider{height:1px;background:var(--divider);margin:28px 0}
-
-  .tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-  .tag{
-    padding:4px 14px;border-radius:20px;font-size:.8rem;
-    background:var(--tag-bg);color:var(--tag-text);
-  }
-
-  .bio{color:var(--text-sub);font-size:.9rem;line-height:1.7;margin-bottom:4px}
-
-  .section-title{
-    font-size:.85rem;font-weight:600;text-transform:uppercase;
-    letter-spacing:1.5px;color:var(--accent);margin-bottom:20px;
-    text-align:left;
-  }
-
-  .timeline{text-align:left;position:relative;padding-left:24px}
-  .timeline::before{
-    content:'';position:absolute;left:5px;top:6px;bottom:6px;
-    width:2px;background:var(--timeline-line);border-radius:1px;
-  }
-  .timeline-item{position:relative;margin-bottom:20px}
-  .timeline-item:last-child{margin-bottom:0}
-  .timeline-item::before{
-    content:'';position:absolute;left:-24px;top:6px;
-    width:12px;height:12px;border-radius:50%;
-    background:var(--timeline-dot);border:2px solid var(--card-bg);
-    box-shadow:0 0 0 2px var(--timeline-dot);
-  }
-  .timeline-role{font-size:.95rem;font-weight:600;margin-bottom:2px}
-  .timeline-org{font-size:.85rem;color:var(--text-sub)}
-  .timeline-period{font-size:.78rem;color:var(--accent);margin-top:2px;font-weight:500}
-
-  .social-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
-  .social-links a{
-    width:44px;height:44px;border-radius:12px;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--divider);color:var(--text-sub);
-    text-decoration:none;transition:all .25s;
-  }
-  .social-links a:hover{
-    background:var(--accent);color:#fff;
-    transform:translateY(-2px);
-    box-shadow:0 4px 12px rgba(92,107,192,.3);
-  }
-  .social-links a svg{width:22px;height:22px}
-
-  .footer{
-    margin-top:32px;font-size:.75rem;color:var(--text-sub);opacity:.6;
-  }
-
-  @media(max-width:480px){
-    .card{padding:36px 24px;border-radius:16px}
-    h1{font-size:1.4rem}
-  }
-</style>
+    function remember(key, value) {
+      try { localStorage.setItem('hx-' + key, value); } catch {}
+    }
+    page.lang = saved('lang') === 'zh-CN' ? 'zh-CN' : 'en';
+    page.dataset.theme = saved('theme') || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fcfcfa;
+      --ink: #141c30;
+      --copy: #485469;
+      --muted: #5e697e;
+      --line: #dce1e9;
+      --accent: #304fd9;
+      --soft: #e7edff;
+      --dots: #9caee6;
+      --blue-a: #193fce;
+      --blue-b: #536ffa;
+      --blue-c: #3930c4;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101522;
+      --ink: #eff2fd;
+      --copy: #c0c9df;
+      --muted: #a0aec9;
+      --line: #2d3850;
+      --accent: #9cb3ff;
+      --soft: #232f52;
+      --dots: #50668f;
+      --blue-a: #749eff;
+      --blue-b: #a5c4ff;
+      --blue-c: #9285ff;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body, p, h1, h2, h3, ol, figure { margin: 0; padding: 0; }
+    body { background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a, button { -webkit-tap-highlight-color: transparent; transition: background-color .18s, color .18s, transform .18s; }
+    button { font: inherit; cursor: pointer; padding: 0; border: none; background: none; color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+    svg { display: block; flex: none; }
+    svg.icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .wrap { width: min(1120px, 87.5%); margin-inline: auto; }
+    .bar, .nav, .tools, .profiles, .title-line, .foot, .email, .section-head, .copy-row { display: flex; align-items: center; }
+    .bar { min-height: 86px; border-bottom: 1px solid var(--line); gap: clamp(24px, 3vw, 46px); }
+    .brand { display: inline-flex; align-items: center; margin-right: auto; height: 44px; width: 55px; }
+    .brand svg { width: 53px; height: auto; }
+    .nav { gap: clamp(22px, 2.6vw, 38px); color: var(--copy); font-size: 14px; font-weight: 500; }
+    .nav a { padding-block: 10px; }
+    .nav a:hover, .profile:hover, .copy-row a:hover, .top:hover { color: var(--accent); }
+    .tools { gap: 11px; }
+    .tools::before { content: ''; height: 19px; width: 1px; background: var(--line); margin-right: 12px; }
+    .tool { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+    .tool:hover { color: var(--accent); background: var(--soft); }
+    .language { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+    :root[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun, html[lang="en"] .zh, html[lang="zh-CN"] .en { display: none; }
+    .hero { display: grid; grid-template-columns: 1.18fr 1fr; align-items: center; column-gap: 4%; padding-block: clamp(54px, 5.6vw, 82px); }
+    .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow::before { content: ''; width: 30px; height: 2px; background: currentColor; }
+    h1 { font: 400 clamp(66px, 7.25vw, 96px)/1.08 var(--serif); letter-spacing: -.064em; margin: 16px 0 14px -.035em; }
+    h1 span { color: var(--accent); }
+    .affiliation { color: var(--copy); font-size: clamp(17px, 1.51vw, 21px); letter-spacing: -.024em; line-height: 1.5; }
+    .affiliation strong { font-weight: 630; color: var(--ink); }
+    .bio { color: var(--copy); margin-top: 20px; max-width: 32em; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.75; text-wrap: pretty; }
+    .profiles { margin-top: 29px; gap: clamp(16px, 1.65vw, 26px); flex-wrap: wrap; font-size: 14px; font-weight: 550; }
+    .email { display: inline-flex; gap: 9px; font-weight: 550; border-radius: 9px; color: var(--paper); background: var(--accent); padding: 12px 19px; }
+    .email .icon { width: 17px; height: 17px; }
+    .email:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #3753de24; }
+    .profile { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; }
+    .profile .icon { width: 14px; height: 14px; color: var(--muted); transition: transform .2s; }
+    .profile:hover .icon { color: inherit; transform: translate(2px,-2px); }
+    .figure { width: 100%; position: relative; isolation: isolate; display: grid; place-items: center; aspect-ratio: 1.28; user-select: none; }
+    .figure::before { content: ''; position: absolute; inset: -7%; z-index: -1; opacity: .5; background: radial-gradient(circle, var(--dots) .8px, transparent 1px) center/17px 17px; mask-image: radial-gradient(ellipse, black 24%, transparent 72%); }
+    .figure canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+    .background { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8%; border-top: 1px solid var(--line); padding: 44px 0 53px; }
+    .section-head { gap: 12px; margin-bottom: 29px; }
+    .section-head .icon { width: 24px; height: 24px; color: var(--accent); stroke-width: 1.6; }
+    h2 { font: 400 34px/1.16 var(--serif); letter-spacing: -.04em; }
+    .timeline { list-style: none; }
+    .timeline li { position: relative; padding-left: 25px; }
+    .timeline li + li { margin-top: 27px; }
+    .timeline li:not(:last-child)::after { content: ''; position: absolute; background: var(--line); width: 1px; left: 6px; top: 16px; bottom: -33px; }
+    .timeline li::before { content: ''; position: absolute; width: 9px; height: 9px; background: var(--paper); border: 1.6px solid var(--accent); border-radius: 50%; left: 2px; top: 8px; box-sizing: border-box; }
+    .timeline .current::before { background: var(--accent); box-shadow: 0 0 0 4px var(--soft); }
+    .title-line { justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+    h3 { font: 600 17px/1.48 var(--sans); letter-spacing: -.022em; }
+    .period { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 500; letter-spacing: .01em; color: var(--muted); white-space: nowrap; }
+    .current .period { color: var(--accent); }
+    .school { font: 400 15px/1.55 var(--sans); color: var(--copy); margin-top: 4px; }
+    .foot { border-top: 1px solid var(--line); padding: 22px 0 27px; gap: 24px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    .copy-row { gap: 6px; }
+    .copy-row .icon, .top .icon { width: 16px; height: 16px; }
+    .copy-row button { position: relative; width: 30px; height: 30px; }
+    #status { position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 4px 10px; border-radius: 5px; white-space: nowrap; font-size: 12px; }
+    #status:empty { display: none; }
+    .top { display: inline-flex; align-items: center; gap: 8px; }
+    html[lang="zh-CN"] h2 { font: 600 26px/1.5 var(--sans); letter-spacing: .025em; }
+    html[lang="zh-CN"] .bio { line-height: 1.95; }
+    @media(max-width:1080px) {
+      .wrap { width: 90%; }
+      .hero { grid-template-columns: 1.29fr 1fr; gap: 2%; }
+      .profiles { gap: 15px; font-size: 13px; }
+      .email { padding: 10px 14px; }
+      .background { gap: 5%; }
+    }
+    @media(max-width:900px) {
+      .profiles { gap: 10px 16px; }
+      .background { gap: 4%; }
+      .school { font-size: 14px; }
+      .timeline li { padding-left: 21px; }
+      .title-line { column-gap: 6px; }
+      h3 { font-size: 16px; }
+    }
+    @media(max-width:800px) {
+      .wrap { width: min(89%,630px); }
+      .bar { min-height: 72px; gap: 18px; }
+      .nav { gap: 18px; font-size: 13px; }
+      .tools { gap: 3px; }
+      .tools::before { margin-right: 5px; }
+      .hero { grid-template-columns: 1fr 32%; gap: 0; padding: 43px 0; }
+      .intro { display: contents; }
+      .figure { grid-column: 2; grid-row: 1 / 3; }
+      .eyebrow { align-self: end; }
+      h1 { align-self: start; font-size: clamp(38px, 11.6vw, 75px); margin: 10px 0 0 -.03em; }
+      .affiliation, .bio, .profiles { grid-column: 1 / -1; }
+      .affiliation { margin-top: 16px; }
+      .bio { max-width: none; margin-top: 13px; }
+      .profiles { margin-top: 21px; gap: 12px 20px; }
+      .background { grid-template-columns: 1fr; padding: 0 0 38px; gap: 34px; }
+      .background section { padding-top: 34px; }
+      .background section + section { border-top: 1px solid var(--line); }
+      .section-head { margin-bottom: 23px; }
+      .timeline li + li { margin-top: 23px; }
+      .timeline li { padding-left: 24px; }
+      .foot { gap: 12px; flex-wrap: wrap; }
+    }
+    @media(max-width:570px) {
+      .brand, .brand svg { width: 42px; }
+      .nav a:first-child, .tools::before { display: none; }
+      .nav { gap: 14px; }
+      .bar { gap: 12px; min-height: 66px; }
+      .eyebrow { font-size: 10px; letter-spacing: .14em; gap: 9px; }
+      .eyebrow::before { width: 22px; }
+      .affiliation { font-size: clamp(14px, 4.1vw, 18px); }
+      .bio { font-size: 15.5px; }
+      .profiles { font-size: 13px; gap: 8px 13px; justify-content: space-between; }
+      .email { padding: 10px 13px; gap: 6px; }
+      .email .long { display: none; }
+      .profile { gap: 2px; }
+      .profile .icon { width: 12px; height: 12px; }
+      .hero { padding: 39px 0 34px; }
+      h2 { font-size: 31px; }
+      .period { font-size: 12px; }
+      .copy-row { order: -1; flex-basis: 100%; }
+      .foot { padding: 18px 0 24px; }
+    }
+    @media(max-width:440px) {
+      .profiles { gap: 8px; }
+      .profile .icon { display: none; }
+      .email { padding: 9px 10px; }
+    }
+    @media(max-width:370px) {
+      .nav { gap: 10px; font-size: 12px; }
+      .bar { gap: 6px; }
+      .short { display: none; }
+      .period { font-size: 11.5px; }
+      h3 { font-size: 15px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    @media print {
+      .bar, .figure, .profiles, .top, .copy-row button { display: none; }
+      .hero, .intro { display: block; padding: 0 0 20px; }
+      .wrap { width: 100%; }
+      .background { display: block; }
+      section { break-inside: avoid; }
+    }
+  </style>
+  <noscript><style>.tools,.figure,.copy-row button{display:none}.hero{display:block}.intro{display:block}</style></noscript>
 </head>
-<body>
-
-<div class="card">
-  <div class="avatar">H</div>
-  <h1>Haonan Xu</h1>
-  <p class="affiliation">Qwen Team, Tongyi Lab, Alibaba Group</p>
-  <p class="email-text">haonanxu0719@gmail.com</p>
-
-  <a class="email-link" href="mailto:haonanxu0719@gmail.com">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="2" y="4" width="20" height="16" rx="2"/>
-      <path d="M22 4L12 13 2 4"/>
-    </svg>
-    Contact Me
-  </a>
-
-  <div class="divider"></div>
-
-  <div class="tags">
-    <span class="tag">Deep Research</span>
-    <span class="tag">Long Context</span>
-    <span class="tag">LLM</span>
-  </div>
-
-  <p class="bio">
-    Researcher focused on large language models, deep research and long context modeling.
-  </p>
-
-  <div class="divider"></div>
-
-  <p class="section-title">Experience</p>
-  <div class="timeline">
-    <div class="timeline-item">
-      <p class="timeline-role">Researcher</p>
-      <p class="timeline-org">Qwen Team, Tongyi Lab, Alibaba Group</p>
-      <p class="timeline-period">2026 &ndash; Present</p>
-    </div>
-    <div class="timeline-item">
-      <p class="timeline-role">Researcher</p>
-      <p class="timeline-org">Huawei Noah's Ark Lab, Huawei Technologies Ltd.</p>
-      <p class="timeline-period">2022 &ndash; 2025</p>
-    </div>
-  </div>
-
-  <div class="divider"></div>
-
-  <p class="section-title">Education</p>
-  <div class="timeline">
-    <div class="timeline-item">
-      <p class="timeline-role">M.S. Student</p>
-      <p class="timeline-org">Fudan University</p>
-      <p class="timeline-period">2019 &ndash; 2022</p>
-    </div>
-    <div class="timeline-item">
-      <p class="timeline-org">Jilin University</p>
-      <p class="timeline-period">2015 &ndash; 2019</p>
-    </div>
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="social-links">
-    <a href="https://scholar.google.com/citations?hl=en&user=oo08e0cAAAAJ" title="Google Scholar" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+<body id="top">
+  <header class="bar wrap">
+    <a class="brand" href="#top" aria-label="Haonan Xu">
+      <svg viewBox="0 0 60 36" aria-hidden="true">
+        <path fill="currentColor" d="M3 3h6v12h13V3h6v30h-6V21H9v12H3z"/>
+        <path fill="var(--accent)" d="M30 3h7.3L58 33h-7.3zM50.7 3H58L37.3 33H30z"/>
       </svg>
     </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about"><span class="en">About</span><span class="zh" lang="zh-CN">简介</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="zh" lang="zh-CN">工作经历</span></a>
+      <a href="#education"><span class="en">Education</span><span class="zh" lang="zh-CN">教育经历</span></a>
+    </nav>
+    <div class="tools">
+      <button class="tool language" id="language" type="button"><span class="en">中文</span><span class="zh" lang="zh-CN">EN</span></button>
+      <button class="tool" id="theme" type="button" aria-label="Switch theme"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="about" class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow"><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></p>
+        <h1 id="name">Haonan Xu<span aria-hidden="true">.</span></h1>
+        <p class="affiliation"><span class="en"><strong>Qwen Team</strong>, Tongyi Lab, Alibaba Group</span><span class="zh" lang="zh-CN"><strong>Qwen Team</strong>，阿里巴巴通义实验室</span></p>
+        <p class="bio"><span class="en">I work on deep research and long-context modeling. I study how large language models find and connect evidence across multiple sources.</span><span class="zh" lang="zh-CN">我的研究方向是深度研究与长上下文建模，关注大语言模型如何从不同来源中找到证据，并将它们联系起来。</span></p>
+        <div class="profiles">
+          <a class="email" href="mailto:haonanxu0719@gmail.com"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span class="en">Email<span class="long"> me</span></span><span class="zh" lang="zh-CN">联系我</span></a>
+          <a class="profile" href="https://scholar.google.com/citations?hl=en&amp;user=oo08e0cAAAAJ" target="_blank" rel="noopener noreferrer"><span><span class="short">Google </span>Scholar</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="profile" href="https://openreview.net/profile?id=%7EHaonanXu2" target="_blank" rel="noopener noreferrer">OpenReview<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="profile" href="https://github.com/xuhn1997" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <figure class="figure" aria-hidden="true"><canvas id="knot"></canvas></figure>
+    </section>
+    <div class="background">
+      <section id="experience" aria-labelledby="work-title">
+        <div class="section-head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="14.5" rx="2.5"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M2 12q10 4 20 0M12 12.5v3"/></svg><h2 id="work-title"><span class="en">Experience</span><span class="zh" lang="zh-CN">工作经历</span></h2></div>
+        <ol class="timeline">
+          <li class="current">
+            <div class="title-line">
+              <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
+              <span class="period">2026 – <span class="en">Present</span><span class="zh" lang="zh-CN">至今</span></span>
+            </div>
+            <p class="school"><span class="en">Qwen Team, Tongyi Lab, Alibaba Group</span><span class="zh" lang="zh-CN">阿里巴巴通义实验室 · Qwen Team</span></p>
+          </li>
+          <li>
+            <div class="title-line">
+              <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
+              <span class="period">2022 – 2025</span>
+            </div>
+            <p class="school"><span class="en">Huawei Noah's Ark Lab, Huawei Technologies Ltd.</span><span class="zh" lang="zh-CN">华为技术有限公司 · 诺亚方舟实验室</span></p>
+          </li>
+        </ol>
+      </section>
+      <section id="education" aria-labelledby="education-title">
+        <div class="section-head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6q7 5 14 0v-6m3-1v7"/></svg><h2 id="education-title"><span class="en">Education</span><span class="zh" lang="zh-CN">教育经历</span></h2></div>
+        <ol class="timeline">
+          <li>
+            <div class="title-line">
+              <h3><span class="en">M.S. Student</span><span class="zh" lang="zh-CN">硕士研究生</span></h3>
+              <span class="period">2019 – 2022</span>
+            </div>
+            <p class="school"><span class="en">Fudan University</span><span class="zh" lang="zh-CN">复旦大学</span></p>
+          </li>
+          <li>
+            <div class="title-line">
+              <h3><span class="en">Undergraduate Student</span><span class="zh" lang="zh-CN">本科生</span></h3>
+              <span class="period">2015 – 2019</span>
+            </div>
+            <p class="school"><span class="en">Jilin University</span><span class="zh" lang="zh-CN">吉林大学</span></p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer class="foot wrap">
+    <span>© 2026 Haonan Xu</span>
+    <div class="copy-row">
+      <a id="address" href="mailto:haonanxu0719@gmail.com">haonanxu0719@gmail.com</a>
+      <button class="tool" id="copy" type="button" aria-label="Copy email"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg><span id="status" role="status"></span></button>
+    </div>
+    <a class="top" href="#top"><span class="en">Back to top</span><span class="zh" lang="zh-CN">回到顶部</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <script>
+    const byId = id => document.getElementById(id);
+    const isZh = () => page.lang === 'zh-CN';
+    const language = byId('language');
+    const theme = byId('theme');
+    const copy = byId('copy');
+    const statusText = byId('status');
+    function updateLabels() {
+      const dark = page.dataset.theme === 'dark';
+      language.setAttribute('aria-label', isZh() ? 'Switch to English' : '切换为中文');
+      theme.setAttribute('aria-label', isZh() ? (dark ? '切换至浅色模式' : '切换至深色模式') : (dark ? 'Use light mode' : 'Use dark mode'));
+      copy.setAttribute('aria-label', isZh() ? '复制邮箱地址' : 'Copy email address');
+      document.querySelector('.nav').setAttribute('aria-label', isZh() ? '页面导航' : 'Sections');
+    }
+    language.addEventListener('click', () => {
+      page.lang = isZh() ? 'en' : 'zh-CN';
+      remember('lang', page.lang);
+      updateLabels();
+    });
+    function setTheme(dark) {
+      page.dataset.theme = dark ? 'dark' : 'light';
+      updateLabels();
+      drawKnot();
+    }
+    theme.addEventListener('click', () => {
+      setTheme(page.dataset.theme !== 'dark');
+      remember('theme', page.dataset.theme);
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!saved('theme')) setTheme(event.matches);
+    });
+    let clearStatus;
+    copy.addEventListener('click', async () => {
+      const address = byId('address');
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        statusText.textContent = isZh() ? '已复制' : 'Copied';
+      } catch {
+        const box = document.createRange();
+        box.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(box);
+        statusText.textContent = isZh() ? '邮箱已选中' : 'Email selected';
+      }
+      clearTimeout(clearStatus);
+      clearStatus = setTimeout(() => { statusText.textContent = ''; }, 1800);
+    });
+    updateLabels();
 
-    <a href="https://openreview.net/profile?id=%7EHaonanXu2" title="OpenReview" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-      </svg>
-    </a>
-
-    <a href="https://github.com/xuhn1997" title="GitHub" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42a3.18 3.18 0 00-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 011.84 1.24 2.56 2.56 0 003.5 1 2.56 2.56 0 01.76-1.6c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 011.24-3.22 4.3 4.3 0 01.12-3.18s1-.32 3.3 1.23a11.4 11.4 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23a4.3 4.3 0 01.12 3.18 4.64 4.64 0 011.23 3.22c0 4.61-2.81 5.63-5.48 5.92a2.86 2.86 0 01.82 2.22v3.29c0 .31.22.7.83.57A12 12 0 0012 .3"/>
-      </svg>
-    </a>
-
-    <a href="mailto:haonanxu0719@gmail.com" title="Email" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <path d="M22 4L12 13 2 4"/>
-      </svg>
-    </a>
-  </div>
-
-  <p class="footer">&copy; 2026 Haonan Xu. All rights reserved.</p>
-</div>
-
+    // Each contour is a closed curve. Fit the whole family to the available space.
+    const canvas = byId('knot');
+    const ctx = canvas.getContext('2d');
+    function drawKnot() {
+      if (!ctx) return;
+      const {width, height} = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+      const scale = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      ctx.scale(scale, scale);
+      const style = getComputedStyle(page);
+      const ink = ctx.createLinearGradient(0, height, width, 0);
+      ink.addColorStop(0, style.getPropertyValue('--blue-a').trim());
+      ink.addColorStop(.53, style.getPropertyValue('--blue-b').trim());
+      ink.addColorStop(1, style.getPropertyValue('--blue-c').trim());
+      const {sin, cos, PI} = Math;
+      const count = Math.min(42, Math.max(15, Math.round(width / 11.5)));
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      const curves = [];
+      for (let j = 0; j < count; j++) {
+        const u = 2 * j / (count - 1) - 1;
+        const points = [];
+        for (let i = 0; i < 540; i++) {
+          const t = 2 * PI * i / 540;
+          const r = 1 + .55 * cos(3*t + .39*u);
+          const x = r * cos(2*t - .4) + .27*u;
+          const y = r * sin(2*t - .4) + .44*sin(3*t + .55*u) - .2*u;
+          points.push([x,y]);
+          left = Math.min(left,x); right = Math.max(right,x);
+          top = Math.min(top,y); bottom = Math.max(bottom,y);
+        }
+        curves.push(points);
+      }
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = width < 220 ? .61 : .98;
+      ctx.globalAlpha = page.dataset.theme === 'dark' ? .84 : .88;
+      ctx.lineJoin = 'round';
+      for (const points of curves) {
+        ctx.beginPath();
+        for (const [x,y] of points) {
+          ctx.lineTo(width * (.035 + .93*(x-left)/(right-left)), height * (.035 + .93*(y-top)/(bottom-top)));
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+    drawKnot();
+    if ('ResizeObserver' in window) new ResizeObserver(drawKnot).observe(canvas);
+    else window.addEventListener('resize', drawKnot);
+  </script>
 </body>
 </html>
