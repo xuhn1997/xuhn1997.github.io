@@ -98,22 +98,23 @@
     .section-head .icon { width: 24px; height: 24px; color: var(--accent); stroke-width: 1.6; }
     h2 { font: 400 34px/1.16 var(--serif); letter-spacing: -.04em; }
     .timeline { list-style: none; }
-    .timeline li { position: relative; padding-left: 25px; }
+    .timeline li { position: relative; padding-left: 36px; }
     .timeline li + li { margin-top: 27px; }
-    .timeline li:not(:last-child)::after { content: ''; position: absolute; background: var(--line); width: 1px; left: 6px; top: 16px; bottom: -33px; }
-    .timeline li::before { content: ''; position: absolute; width: 9px; height: 9px; background: var(--paper); border: 1.6px solid var(--accent); border-radius: 50%; left: 2px; top: 8px; box-sizing: border-box; }
+    .timeline li:not(:last-child)::after { content: ''; position: absolute; background: var(--line); width: 1px; left: 11.5px; top: 16px; bottom: -33px; }
+    .timeline li::before { content: ''; position: absolute; width: 9px; height: 9px; background: var(--paper); border: 1.6px solid var(--accent); border-radius: 50%; left: 7.5px; top: 8px; box-sizing: border-box; }
     .timeline .current::before { background: var(--accent); box-shadow: 0 0 0 4px var(--soft); }
     .title-line { align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
     h3 { font: 600 17px/1.48 var(--sans); letter-spacing: -.022em; }
     .period {
-      display: inline-grid; grid-template-columns: 4.12ch 1.35em 3.88em;
+      display: inline-grid; grid-template-columns: 4ch 1.4em 4ch;
       align-items: baseline; text-align: left; font-variant-numeric: tabular-nums;
-      font-size: 13px; font-weight: 500; letter-spacing: .01em; color: var(--muted); white-space: nowrap;
+      font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--muted); white-space: nowrap;
     }
     .period > .dash { text-align: center; }
-    html[lang="zh-CN"] .period { grid-template-columns: 4.12ch 1.35em 4.12ch; }
+    .ongoing > span { display: flex; justify-content: space-between; }
+    .ongoing .en { font-size: .93em; font-weight: 550; }
     .current .period { color: var(--accent); }
-    .school { font: 400 15px/1.55 var(--sans); color: var(--copy); margin-top: 4px; }
+    .school { font: 400 15px/1.55 var(--sans); color: var(--copy); margin-top: 4px; text-wrap: pretty; }
     .foot { border-top: 1px solid var(--line); padding: 22px 0 27px; gap: 24px; justify-content: space-between; font-size: 13px; color: var(--muted); }
     .copy-row { gap: 6px; }
     .copy-row .icon, .top .icon { width: 16px; height: 16px; }
@@ -134,7 +135,6 @@
       .profiles { gap: 10px 16px; }
       .background { gap: 4%; }
       .school { font-size: 14px; }
-      .timeline li { padding-left: 21px; }
       .title-line { column-gap: 6px; }
       h3 { font-size: 16px; }
     }
@@ -162,7 +162,6 @@
       .background section + section { border-top: 1px solid var(--line); }
       .section-head { margin-bottom: 23px; }
       .timeline li + li { margin-top: 23px; }
-      .timeline li { padding-left: 24px; }
       .foot { gap: 12px; flex-wrap: wrap; }
     }
     @media(max-width:570px) {
@@ -252,7 +251,7 @@
           <li class="current">
             <div class="title-line">
               <h3><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></h3>
-              <span class="period"><time datetime="2026">2026</time> <span class="dash">–</span> <span><span class="en">Present</span><span class="zh" lang="zh-CN">至今</span></span></span>
+              <span class="period"><time datetime="2026">2026</time> <span class="dash">–</span> <span class="ongoing"><span class="en" role="time" aria-label="Now"><span>N</span><span>O</span><span>W</span></span><span class="zh" lang="zh-CN" role="time" aria-label="至今"><span>至</span><span>今</span></span></span></span>
             </div>
             <p class="school"><span class="en">Qwen Team, Tongyi Lab, Alibaba Group</span><span class="zh" lang="zh-CN">阿里巴巴通义实验室 · Qwen Team</span></p>
           </li>
