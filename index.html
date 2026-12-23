@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haonan Xu — Qwen Team, Tongyi Lab, Alibaba Group</title>
-  <meta name="description" content="Haonan Xu is a researcher on the Qwen Team at Tongyi Lab, Alibaba Group, working on deep research and long-context modeling for large language models.">
+  <meta name="description" content="Haonan Xu is a researcher on the Qwen Team at Alibaba’s Tongyi Lab, working on LLM alignment and evaluation, reward modeling, RLHF, and benchmark development.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://xuhn1997.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%233753de'/%3E%3Cpath d='M12 10v20m0-10h16m0-10v20' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
@@ -75,14 +75,14 @@
     .tool:hover { color: var(--accent); background: var(--soft); }
     .language { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
     :root[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun, html[lang="en"] .zh, html[lang="zh-CN"] .en { display: none; }
-    .hero { display: grid; grid-template-columns: 1.18fr 1fr; align-items: center; column-gap: 4%; padding-block: clamp(54px, 5.6vw, 82px); }
+    .hero { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; column-gap: 4%; padding-block: clamp(44px, 4.5vw, 64px); }
     .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; color: var(--accent); }
     .eyebrow::before { content: ''; width: 30px; height: 2px; background: currentColor; }
     h1 { font: 400 clamp(66px, 7.25vw, 96px)/1.08 var(--serif); letter-spacing: -.064em; margin: 16px 0 14px -.035em; }
     h1 span { color: var(--accent); }
-    .affiliation { color: var(--copy); font-size: clamp(17px, 1.51vw, 21px); letter-spacing: -.024em; line-height: 1.5; }
-    .affiliation strong { font-weight: 630; color: var(--ink); }
-    .bio { color: var(--copy); margin-top: 20px; max-width: 32em; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.75; text-wrap: pretty; }
+    .bio { color: var(--copy); margin-top: 22px; max-width: 40em; font-size: clamp(16px, 1.25vw, 17px); line-height: 1.7; text-wrap: pretty; }
+    .bio p + p { margin-top: .85em; }
+    .bio strong { font-weight: 600; color: var(--ink); }
     .profiles { margin-top: 29px; gap: clamp(16px, 1.65vw, 26px); flex-wrap: wrap; font-size: 14px; font-weight: 550; }
     .email { display: inline-flex; gap: 9px; font-weight: 550; border-radius: 9px; color: var(--paper); background: var(--accent); padding: 12px 19px; }
     .email .icon { width: 17px; height: 17px; }
@@ -126,7 +126,7 @@
     html[lang="zh-CN"] .bio { line-height: 1.95; }
     @media(max-width:1080px) {
       .wrap { width: 90%; }
-      .hero { grid-template-columns: 1.29fr 1fr; gap: 2%; }
+      .hero { column-gap: 2%; }
       .profiles { gap: 15px; font-size: 13px; }
       .email { padding: 10px 14px; }
       .background { column-gap: 5%; }
@@ -152,9 +152,8 @@
       .figure { grid-column: 2; grid-row: 1 / 3; }
       .eyebrow { align-self: end; }
       h1 { align-self: start; font-size: clamp(38px, 11.6vw, 75px); margin: 10px 0 0 -.03em; }
-      .affiliation, .bio, .profiles { grid-column: 1 / -1; }
-      .affiliation { margin-top: 16px; }
-      .bio { max-width: none; margin-top: 13px; }
+      .bio, .profiles { grid-column: 1 / -1; }
+      .bio { max-width: none; margin-top: 20px; }
       .profiles { margin-top: 21px; gap: 12px 20px; }
       .background { grid-template-columns: 1fr; padding: 0 0 38px; gap: 34px; }
       .background section { padding-top: 34px; }
@@ -170,7 +169,6 @@
       .bar { gap: 12px; min-height: 66px; }
       .eyebrow { font-size: 10px; letter-spacing: .14em; gap: 9px; }
       .eyebrow::before { width: 22px; }
-      .affiliation { font-size: clamp(14px, 4.1vw, 18px); }
       .bio { font-size: 15.5px; }
       .profiles { font-size: 13px; gap: 8px 13px; justify-content: space-between; }
       .email { padding: 10px 13px; gap: 6px; }
@@ -231,8 +229,20 @@
       <div class="intro">
         <p class="eyebrow"><span class="en">Researcher</span><span class="zh" lang="zh-CN">研究员</span></p>
         <h1 id="name">Haonan Xu<span aria-hidden="true">.</span></h1>
-        <p class="affiliation"><span class="en"><strong>Qwen Team</strong>, Tongyi Lab, Alibaba Group</span><span class="zh" lang="zh-CN"><strong>Qwen Team</strong>，阿里巴巴通义实验室</span></p>
-        <p class="bio"><span class="en">I work on deep research and long-context modeling. I study how large language models find and connect evidence across multiple sources.</span><span class="zh" lang="zh-CN">我关注大语言模型的深度研究能力与长上下文建模，尤其是模型如何从不同来源检索信息、整合证据。</span></p>
+        <div class="bio">
+          <div class="en" lang="en">
+            <p>Hi, I’m Haonan Xu, a researcher on the <strong>Qwen Team at Alibaba’s Tongyi Lab</strong>.</p>
+            <p>My research focuses on aligning large language models with human preferences, with a particular emphasis on <strong>general-purpose reward modeling (General RM)</strong> and <strong>reinforcement learning from human feedback (RLHF)</strong>. I also develop evaluation benchmarks and analyze model behavior to better understand the capabilities and limitations of large language models.</p>
+            <p>Before joining Qwen, I was a researcher at <strong>Huawei’s Noah’s Ark Lab</strong>, where I explored long-context modeling and multi-agent systems.</p>
+            <p>I hold an M.S. in Software Engineering from <strong>Fudan University</strong> and a B.S. in Computer Science and Technology from <strong>Jilin University</strong>.</p>
+          </div>
+          <div class="zh" lang="zh-CN">
+            <p>你好！我目前在<strong>阿里巴巴通义实验室千问（Qwen）团队</strong>担任研究员。</p>
+            <p>我的研究主要围绕大语言模型的对齐与评测展开，重点关注<strong>通用奖励模型（General RM）</strong>和<strong>基于人类反馈的强化学习（RLHF）</strong>。同时，我也致力于评测基准的构建与分析，探索大语言模型的能力边界及其局限性。</p>
+            <p>在加入千问之前，我曾在<strong>华为诺亚方舟实验室</strong>担任研究员，主要研究长上下文建模与多智能体系统。</p>
+            <p>我于<strong>复旦大学</strong>获得软件工程硕士学位，于<strong>吉林大学</strong>获得计算机科学与技术专业理学学士学位。</p>
+          </div>
+        </div>
         <div class="profiles">
           <a class="email" href="mailto:haonanxu0719@gmail.com"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span class="en">Email<span class="long"> me</span></span><span class="zh" lang="zh-CN">联系我</span></a>
           <a class="profile" href="https://scholar.google.com/citations?hl=en&amp;user=oo08e0cAAAAJ" target="_blank" rel="noopener noreferrer"><span><span class="short">Google </span>Scholar</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
